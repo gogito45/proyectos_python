@@ -1,0 +1,70 @@
+# ==============================================================================
+# FASE 5 - EVALUACIÓN FINAL POA
+# CURSO: FUNDAMENTOS DE PROGRAMACIÓN
+# PROBLEMA 2: PROMOCIÓN EN MENÚ DE RESTAURANTE
+# Nombre: DANIEL FELIPE DIAZ GAMEZ
+# ==============================================================================
+
+# funcion que calcula el precio final de un producto aplicando un 15% de descuento
+def calcular_precio_final(categoria_prod, precio_base, categoria_objetivo, umbral_precio):
+    """
+    Calcula el precio final de un producto aplicando un 15% de descuento
+    si cumple dos condiciones simultáneas:
+    1. Coincide con la categoría objetivo.
+    2. Su precio base es superior al umbral fijado.
+    """
+    if categoria_prod == categoria_objetivo and precio_base > umbral_precio:
+        descuento = precio_base * 0.15
+        precio_final = precio_base - descuento
+        return precio_final
+    else:
+        return precio_base
+
+
+def main():
+    # 1. Definición de parámetros globales de la promoción
+    CATEGORIA_OBJETIVO = "Plato Fuerte"
+    UMBRAL_PRECIO = 25000.0
+
+    # 2. Matriz con 7 productos de diversas categorías
+    # Formato por fila: [Nombre del producto, Categoría, Precio base]
+    menu = [
+        ["Hamburguesa Especial", "Plato Fuerte", 28000.0],
+        ["Pizza Familiar", "Plato Fuerte", 35000.0],
+        ["Ensalada César", "Entrada", 18000.0],
+        ["Jugo de Lulo", "Bebida", 7000.0],
+        ["Helado Artesanal", "Postre", 12000.0],
+        ["Baby Beef", "Plato Fuerte", 42000.0],
+        ["Crema de Champiñones", "Entrada", 22000.0]
+    ]
+
+    # 3. Encabezado del informe
+    print("=" * 68)
+    print("        INFORME DE PROMOCIONES Y DESCUENTOS EN EL MENÚ")
+    print("=" * 68)
+    print(f"Condiciones del 15% de descuento:")
+    print(f" - Categoría Objetivo : {CATEGORIA_OBJETIVO}")
+    print(f" - Umbral de Precio    : ${UMBRAL_PRECIO:,.2f}")
+    print("-" * 68)
+    print(f"{'PRODUCTO':<24} | {'CATEGORÍA':<14} | {'P. BASE':<10} | {'P. FINAL':<10}")
+    print("-" * 68)
+
+    # 4. Recorrido de la matriz e impresión de resultados
+    for producto in menu:
+        nombre = producto[0]
+        categoria = producto[1]
+        precio_base = producto[2]
+
+        # Evaluación con la función de la lógica de negocio
+        precio_final = calcular_precio_final(
+            categoria, precio_base, CATEGORIA_OBJETIVO, UMBRAL_PRECIO
+        )
+
+        # Imprimir fila con formato alineado
+        print(f"{nombre:<24} | {categoria:<14} | ${precio_base:>9,.2f} | ${precio_final:>9,.2f}")
+
+    print("=" * 68)
+
+# Ejecución del programa
+if __name__ == "__main__":
+    main()
